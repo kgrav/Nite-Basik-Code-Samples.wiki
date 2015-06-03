@@ -35,3 +35,7 @@ See Also: [[World Objects|World-Objects]]
 The Manipulator enables interaction with Items and Usable Objects.  Every time a pre-defined period of time elapses, the Manipulator will check a sphere around the player.  The closest Interactive Object (if any) and the closest Item (if any) will be stored, and the [[Interact Probe|HUD-Components]] will appear above the closest item.  This represents the receiver of the next interact button press (if any).  Found items will take precedence over found interactive objects, as the former can be moved to a different location by the player, and the latter usually cannot. In this case, the Fist is the transform which an item picked up by the Manipulator will be parented to.
 
 See Also: [[World Objects|World-Objects]]
+
+## Particle Manager/Particle Child/Trail Child
+
+Particle Manager allows for particle systems within the character's Game Object hierarchy to be turned off and on on command.  This is useful for special moves.  The Particle Child displays a particle effect while active, and can also be set to play a sound.  The Trail Child creates a Trail, which is parented to one or more pre-determined Transform (preferably within the parent Game Object's hierarchy).
