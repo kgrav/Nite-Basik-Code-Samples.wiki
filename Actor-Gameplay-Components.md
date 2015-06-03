@@ -9,6 +9,6 @@ For information about the example Header scripts, see [[Example Implementations|
 
 This section outlines the functional groups of Actor Gameplay Components.  These include:
 * [[Motion Components|Motion-Components]]
-* [[Combat Components[Combat-Components]]
+* [[Combat Components|Combat-Components]]
 * [[AI Coordination Components|AI-Components]]
 * [[Player Character Components|Main-Components]]
