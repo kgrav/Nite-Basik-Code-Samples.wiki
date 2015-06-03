@@ -3,7 +3,7 @@
 - [AILegs.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Actor%20Gameplay%20Components/AILegs.cs)
 - [XRay.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Actor%20Gameplay%20Components/XRay.cs)
 - [ZRay.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Actor%20Gameplay%20Components/ZRay.cs)
-- [Infrared.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Actor%20Gameplay%20Components/Infrared.cs]
+- [Infrared.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Actor%20Gameplay%20Components/Infrared.cs)
 **Root Class:**
 - [AICharacter.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Actor%20Gameplay%20Components/AICharacter.cs)
 
