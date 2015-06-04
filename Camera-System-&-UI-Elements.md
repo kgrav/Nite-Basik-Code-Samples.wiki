@@ -21,7 +21,7 @@ An implementation of the aforementioned look point component.  This component he
 This class is a mix between a UI element and a Camera element.  The Target Arrow serves two functions.  If the player is targeting (auto-facing) an object or character, this class will signal the Target Helper to shift to the targeting position, and this will also provide a targeting reticule (displayed in the demos as a downward-facing arrow), indicating which object or character the player is targeting.
 
 ##GUI Char Loader
-Creates a static table of character sprites which may be referenced by scene objects.  Currently, I have numbers added to this.  An example of an implementation of this method can is the [[Number Card|Combat-Components]].  In that example, the Char Loader is set up to load sprites from the numbers 0-9, into an array where the indexes max the number.
+Creates a static table of character sprites which may be referenced by scene objects.  Currently, I have numbers added to this.  An example of an implementation of this method can is the [[Number Card|Combat-Components]].  In that example, the Char Loader is set up to load sprites from the numbers 0-9, into an array where the indexes match the number.
 
 ##GUI Text
 
