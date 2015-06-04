@@ -1,5 +1,22 @@
 This section details the setup of Sound Manifests, Audiomations, and Audio Masks.  For more information on the Audio systems, see [[Audio Components|Audio-Components]].
 
+# Audio System Setup
+
+To set up an Audio System, In Unity, add a child object to your Main Camera.  You can do this by right-clicking on the Camera in the Hierarchy and right-clicking "Create Empty" from the drop down list.  (IMG)
+
+Add the root component of the Audio System you wish to use (AudioSwitcher or AudioAnimatronix) in this object, and create a number of child objects equal to the amount of members used in the desired manifest plus one.  The extra object is used for the Midi Timer.  At this point, the heirarchy should look something like this:
+
+For each "INST" object, add a Midi Stereo Register component, and set "Member Num" to the instrument index from the manifest which will act as the source of this register. Add two child objects to each Stereo Register and add a Midi HOT Loader to both of them, setting the "index" of one to '0' and the other to '1' (mirroring the on and off values of the stereo register).  An example configuration:
+
+Once you have these components successfully set up, you are ready to implement dynamic music.  Integers can be sent to the Audio System, and the system will play the mask or audiomation represented by that integer (from the manifest).
+
+To set up GUI Audio, simply create a child object to the Main Camera as before, and add a "Story Sounds" Component.  Next, add an amount of child objects equal to the number of GUI Audio Sources you wish to have (at least 1).  Only an Audio Source needs to be added to each of these children.
+
+To set up the Sound Table, add a Sound Table component to a Game Object.  It doesn't really matter which object, you add it to, but try to keep it to one per scene.  "Manifests By Context" represents the global sound table, created at scene-startup. Manifests can be accessed with their index number within this array, and tracks from that manifest can be loaded by index.  For example, using the example sound manifest below at array index 0, any object could get a reference to the Audio Clip stored at index 2 by calling `SoundTable.GetSound(0, 2)`.
+
+To set up the World Audio, create an empty game object, then attach an Audio Source and a World Audio Unit.  Save this object as a prefab (drag from heirarchy to project window), and delete the currently existing instance from the scene.  Next, create another game object, and add a World Audio component.  Set the previously created prefab
+as the World Audio's prefab to spawn, and set the count variable to the maximum number of sounds you wish to be played by the World Objects at any one time.  World Objects can call on this with an integer code, referring to the sound clip (within the World Sounds manifest), and a Vector position, referring to the point in 3D space at which to play the sound.
+
 # Sound Manifests
 
 There are two types of Sound Manifests used by the Nite-Basik API.  These are Midi Manifests and Sound Effects Manifest.  This file type is used to load and index lists of Audio Clips from disc, which can be accessed by the audio manager and the world's objects and characters (respectively) instantly via a numeric key.
@@ -72,3 +89,27 @@ An example Sound Effects Manifest would look like:
     1:Sound/FX/Misc/Crunch/CRUNCH_BOUNCE: //CRUNCH_BOUNCH.wav can be accessed at index '1'
     2:Sound/FX/Bumps/BASH:
     3:Sound/FX/Bumps/BUBBLE: //There must be exactly as many sound effects as declared in line 1.
+
+# Audio Masks
+
+Audio Masks are used by the Audio Switcher system to selectively fade in new music arrangements.  An Audio Mask declares the instruments which it will affect, and the tracks which will be played by the mask.
+
+Audio Masks contain two sections:
+- Line 1 contains two integer declarations, the first is the count of instruments affected by the mask, and the second is the count of 'frames' (if > 1, will change tracks at an interval representing the master clip time).
+- Section 2 contains sets of two integers each: the Instrument number, and the Track number.
+
+Audio Masks can be named anything, but use a special file type: ".ak"
+An example Audio Mask filename would be "CUSTOMMASK.ak"
+
+An example Audio Mask looks like this (operates on the aforementioned song, "Cobwebs"):
+    3:1: //This mask affects three tracks, and contains one frame of data.
+    .
+    0: //Frame 0:
+    2:0: //Play track 0 in instrument 2
+    3:3: //Play track 3 in instrument 3
+    4:1: //Play track 1 in instrument 4
+    < // '<' ends the file, '>' would signify a transition to another frame
+
+# Audiomations
+
+
