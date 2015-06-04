@@ -30,3 +30,7 @@ Component for displaying message boxes onscreen.  Messages are sent from [[World
 ##UI Health/Soul/Ability Probe
 
 Components which query certain values from the player character, and visually represent them.  Pretty lean components- will add more visual effects.
+
+## World Interaction Button
+
+Part of the UI which controls a sprite representing the "Use/Interact" Button.  It hovers above the item that the player character would interact with if the Use/Interact button were pressed.  It will not be displayed if not interactive object is in range.
