@@ -33,7 +33,7 @@ These are used by both Audio Masks Systems and Audiomation systems.  These manif
 
 This file is a standard text document ".txt" which includes the prefix "MIDIMANIFEST"-. An example of a valid filename would be "MIDIMANIFESTcobwebs.txt" (the example in the Resources folder), referred to as "cobwebs" in editor.
 
-Here's an example of a Midi Manifest, used with "Cobwebs," the example song included in the [Resources](https://github.com/kgrav/Nite-Basik-Code-Samples/tree/master/Resources)  Folder:
+Here's an example of a Midi Manifest, used with "Cobwebs," the example song included in the [Resources](https://github.com/kgrav/Nite-Basik-Code-Samples/tree/master/Resources/Sound/BGM/MIDIFADES/D)  Folder:
 
     5:7:   //Five instruments, seven modifiers.
     .       //Periods indicate the end of a section
