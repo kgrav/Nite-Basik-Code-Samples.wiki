@@ -2,6 +2,8 @@ This page details two examples featuring characters and design elements from a g
 
 Scroll down to "Music Fade Rooms Demonstration" or "Gameplay Mechanics Demonstration" for links to and descriptions of gameplay videos.
 
+All models, textures, sound, and animations created by Kevin Gravis.
+
 # Cast (The Header Scripts)
 
 **Liz**
