@@ -2,11 +2,14 @@ This section details the setup of Sound Manifests, Audiomations, and Audio Masks
 
 # Audio System Setup
 
-To set up an Audio System, In Unity, add a child object to your Main Camera.  You can do this by right-clicking on the Camera in the Hierarchy and right-clicking "Create Empty" from the drop down list.  (IMG)
+To set up an Audio System, In Unity, add a child object to your Main Camera.  You can do this by right-clicking on the Camera in the Hierarchy and right-clicking "Create Empty" from the drop down list:
+![Add An Empty Child To Camera](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Resources/WIKI_IMAGES/SoundSetuo1.png)
 
-Add the root component of the Audio System you wish to use (AudioSwitcher or AudioAnimatronix) in this object, and create a number of child objects equal to the amount of members used in the desired manifest plus one.  The extra object is used for the Midi Timer.  At this point, the heirarchy should look something like this:
+Add the root component of the Audio System you wish to use (AudioSwitcher or AudioAnimatronix) in this object, and create a number of child objects equal to the amount of members used in the desired manifest plus one.  The extra object is used for the Midi Timer.  At this point, the hierarchy should look something like this:
+![Example Music Heirarchy](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Resources/WIKI_IMAGES/SoundSetuo2.png)
 
 For each "INST" object, add a Midi Stereo Register component, and set "Member Num" to the instrument index from the manifest which will act as the source of this register. Add two child objects to each Stereo Register and add a Midi HOT Loader to both of them, setting the "index" of one to '0' and the other to '1' (mirroring the on and off values of the stereo register).  An example configuration:
+![Stereo Register Configuration](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Resources/WIKI_IMAGES/SoundSetuo3.png)
 
 Once you have these components successfully set up, you are ready to implement dynamic music.  Integers can be sent to the Audio System, and the system will play the mask or audiomation represented by that integer (from the manifest).
 
@@ -102,14 +105,38 @@ Audio Masks can be named anything, but use a special file type: ".ak"
 An example Audio Mask filename would be "CUSTOMMASK.ak"
 
 An example Audio Mask looks like this (operates on the aforementioned song, "Cobwebs"):
-    3:1: //This mask affects three tracks, and contains one frame of data.
-    .
-    0: //Frame 0:
-    2:0: //Play track 0 in instrument 2
-    3:3: //Play track 3 in instrument 3
-    4:1: //Play track 1 in instrument 4
-    < // '<' ends the file, '>' would signify a transition to another frame
+    
+     3:1: //This mask affects three tracks, and contains one frame of data.
+     .
+     0: //Frame 0:
+     2:0: //Play track 0 in instrument 2
+     3:3: //Play track 3 in instrument 3
+     4:1: //Play track 1 in instrument 4
+     < // '<' ends the file, '>' would signify a transition to another frame
 
 # Audiomations
+Audiomations are a bit more in-depth than masks.  These require three sections:
+- Line 1 contains three integer codes: the count of instruments, the count of frames, and the count of constants.  Constants will not change clips through the animation (saves memory, loader skips these instruments)
+- Section 2 declares the Constant instruments and which clip they are assigned in this audiomation.
+- Section 3 declares, by frame, the tracks to be played by the non-constant instruments while this audiomation is loaded.
 
+Audiomations can be named anything, but must use the ".am" file type suffix.  An example of an Audiomation filename would be "TESTANIM.am".  An example Audiomation file (deriving from "Cobwebs") would look like:
 
+     5:2:1: //Five instruments, two frames, one constant
+     . //Next segment
+     0:1: //Treat instrument 0 as constant, play track 1
+     . //Next Segment
+     0: //Frame 0
+     1:0: //Play track 0 in instrument 1
+     2:1: //...and so on
+     3:1:
+     4:2:
+     > //next frame
+     1: //frame 1
+     1:1:
+     2:2:
+     3:2:
+     4:1:
+     < //End of file.
+
+The audiomation will cycle through the frames in sequence.
