@@ -1,6 +1,6 @@
 This page details two examples featuring characters and design elements from a game which is being constructed with Nite-Basik.  The game is titled "On The Beach," and is an action-adventure game.  
 
-Scroll down to "Music Fade Rooms Demonstration" for links to and descriptions of gameplay videos.
+Scroll down to "Music Fade Rooms Demonstration" or "Gameplay Mechanics Demonstration" for links to and descriptions of gameplay videos.
 
 # Cast (The Header Scripts)
 
