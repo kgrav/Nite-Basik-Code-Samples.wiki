@@ -14,11 +14,10 @@ The playable character shown in the samples, Liz was designed as an expressive a
 - Process game logic
 - Decide animation state
 
-This multi-stage update loop creates a standard template for housing the immensely complex state logic required for a main character of such mechanical breadth.  This Header Script controls the activities which are executed in fine detail by the [[Actor Components|Actor-Components]], ensuring that any state reached is a correct state.
+This multi-stage update loop creates a standard template for housing the immensely complex state logic required for a main character of such mechanical breadth.  This Header Script controls the activities which are executed in fine detail by the [[Actor Components|Actor-Gameplay-Components]], ensuring that any state reached is a correct state.
 
 **Homunculus**
 
 ![Homunculus](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Resources/WIKI_IMAGES/armyofHom.png)
 
-**Class:**
-- [Homunculus.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Resources/WIKI_IMAGES/armyofHom.png)
+**Class:** [Homunculus.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Resources/WIKI_IMAGES/armyofHom.png)
