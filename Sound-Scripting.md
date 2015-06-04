@@ -15,7 +15,7 @@ This file is a standard text document ".txt" which includes the prefix "MIDIMANI
 
 Here's an example of a Midi Manifest, used with "Cobwebs," the example song included in the [Resources] Folder (https://github.com/kgrav/Nite-Basik-Code-Samples/tree/master/Resources):
 
-    `5:7:   //Five instruments, seven modifiers.
+    5:7:   //Five instruments, seven modifiers.
     .       //Periods indicate the end of a section
     INS:0:4:   //Instrument declaration ("INS"), Instrument 0 has 4 clips.
     0:0:Sound/BGM/MIDIFADES/D/DIST-D-BEATA:  //Declare the name of the clip (within Assets/Resources)
@@ -52,7 +52,7 @@ Here's an example of a Midi Manifest, used with "Cobwebs," the example song incl
     4:COBWEBS4:
     5:COBWEBS5:
     6:COBWEBS6:
-    .  //End file.`
+    .  //End file.
 
 ### Sound Effects Manifests
 
@@ -66,9 +66,9 @@ Sound manifest files are normal text files (".txt") accompanied by the prefix "S
 
 An example Sound Effects Manifest would look like:
 
-    `4:  //number of sound effect clips
+    4:  //number of sound effect clips
     . //section break
     0:Sound/FX/Misc/Wham/metalfalling: //Index the sound can be called by, followed by the path of the clip
     1:Sound/FX/Misc/Crunch/CRUNCH_BOUNCE: //CRUNCH_BOUNCH.wav can be accessed at index '1'
     2:Sound/FX/Bumps/BASH:
-    3:Sound/FX/Bumps/BUBBLE: //There must be exactly as many sound effects as declared in line 1.`
+    3:Sound/FX/Bumps/BUBBLE: //There must be exactly as many sound effects as declared in line 1.
