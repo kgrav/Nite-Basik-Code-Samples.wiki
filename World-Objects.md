@@ -1,4 +1,3 @@
-For Information on the Scene Transformation system, see [[Scenery Management|Scenery-Management]].
 For Information on level objects that do not derive from WorldObject, see [[Level Objects|Level-Objects]].
 
 **Root Class:**
