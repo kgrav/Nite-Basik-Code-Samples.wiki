@@ -11,7 +11,9 @@ These are used by both Audio Masks Systems and Audiomation systems.  These manif
 - Lines declaring each instrument by index and number of clips.
 - Lines declaring the names and indexes of masks/audiomations.
 
-Here's an example of a Midi Manifest, used with "Cobwebs," the example song included in the [Resources](https://github.com/kgrav/Nite-Basik-Code-Samples/tree/master/Resources):
+This file is a standard text document ".txt" which includes the prefix "MIDIMANIFEST"-. An example of a valid filename would be "MIDIMANIFESTcobwebs.txt" (the example in the Resources folder), referred to as "cobwebs" in editor.
+
+Here's an example of a Midi Manifest, used with "Cobwebs," the example song included in the [Resources] Folder (https://github.com/kgrav/Nite-Basik-Code-Samples/tree/master/Resources):
 
     `5:7:   //Five instruments, seven modifiers.
     .       //Periods indicate the end of a section
@@ -19,7 +21,7 @@ Here's an example of a Midi Manifest, used with "Cobwebs," the example song incl
     0:0:Sound/BGM/MIDIFADES/D/DIST-D-BEATA:  //Declare the name of the clip (within Assets/Resources)
     0:1:Sound/BGM/MIDIFADES/D/DIST-D-BEATB:  //Do not include file suffixes (i.e. .wav) in paths.
     0:2:Sound/BGM/MIDIFADES/D/DIST-D-BEATC:
-    0:3:Sound/BGM/MIDIFADES/D/DIST-D-BEATD:
+    0:3:Sound/BGM/MIDIFADES/D/DIST-D-BEATD:  //"Instrument 0 track 3 is Sound/BGM/MIDIFADES/D/DIST-D-BEATD.wav"
     INS:1:5:
     1:0:Sound/BGM/MIDIFADES/D/DIST-D-M1-BASSA:
     1:1:Sound/BGM/MIDIFADES/D/DIST-D-M1BASSB:
@@ -51,3 +53,22 @@ Here's an example of a Midi Manifest, used with "Cobwebs," the example song incl
     5:COBWEBS5:
     6:COBWEBS6:
     .  //End file.`
+
+### Sound Effects Manifests
+
+Similar to the MIDI manifests, but instead of declaring music clips and modifiers, it declares sound effects to be read in and indexed by the Sound Table.
+
+The Sound Manifest has two sections:
+- Line 1 is an integer which declares the number of sound effects declared in the manifest (for precise allocation).
+- A series of lines, each declaring an index, and the path of the sound to be stored at that index.
+
+Sound manifest files are normal text files (".txt") accompanied by the prefix "SNDmanifest."  An example of a sound manifest file name would be "SNDmanifestWORLD.txt," and referred to as "WORLD" in editor.
+
+An example Sound Effects Manifest would look like:
+
+    `4:  //number of sound effect clips
+    . //section break
+    0:Sound/FX/Misc/Wham/metalfalling: //Index the sound can be called by, followed by the path of the clip
+    1:Sound/FX/Misc/Crunch/CRUNCH_BOUNCE: //CRUNCH_BOUNCH.wav can be accessed at index '1'
+    2:Sound/FX/Bumps/BASH:
+    3:Sound/FX/Bumps/BUBBLE: //There must be exactly as many sound effects as declared in line 1.`
