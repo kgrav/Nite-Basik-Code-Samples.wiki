@@ -3,12 +3,15 @@ This section details the setup of Sound Manifests, Audiomations, and Audio Masks
 # Audio System Setup
 
 To set up an Audio System, In Unity, add a child object to your Main Camera.  You can do this by right-clicking on the Camera in the Hierarchy and right-clicking "Create Empty" from the drop down list:
+
 ![Add An Empty Child To Camera](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Resources/WIKI_IMAGES/SoundSetuo1.png)
 
 Add the root component of the Audio System you wish to use (AudioSwitcher or AudioAnimatronix) in this object, and create a number of child objects equal to the amount of members used in the desired manifest plus one.  The extra object is used for the Midi Timer.  At this point, the hierarchy should look something like this:
+
 ![Example Music Heirarchy](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Resources/WIKI_IMAGES/SoundSetuo2.png)
 
 For each "INST" object, add a Midi Stereo Register component, and set "Member Num" to the instrument index from the manifest which will act as the source of this register. Add two child objects to each Stereo Register and add a Midi HOT Loader to both of them, setting the "index" of one to '0' and the other to '1' (mirroring the on and off values of the stereo register).  An example configuration:
+
 ![Stereo Register Configuration](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Resources/WIKI_IMAGES/SoundSetuo3.png)
 
 Once you have these components successfully set up, you are ready to implement dynamic music.  Integers can be sent to the Audio System, and the system will play the mask or audiomation represented by that integer (from the manifest).
