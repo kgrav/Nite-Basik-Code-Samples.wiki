@@ -1,6 +1,6 @@
 This page details two examples from a game which is being constructed with Nite-Basik.  The example game is titled "On The Beach," an action-adventure game.  
 
-# Cast
+# Cast (The Header Scripts)
 
 **Liz**
 
@@ -35,7 +35,9 @@ The Homunculus is a fairly simple melee attacker.  Every frame, it checks data f
 The Homunculus uses a finite-state machine inspired design, and uses a major signal, and a minor signal.
 The major signal is used to determine total state, defaulting to -1 for no state, and 0 for idle state.  The minor state is set to '0' when a state has been chosen, and sets to '1' once state logic has been executed.  This is useful for avoid states, as we can send a single rotation signal to the mover.  The logic will only execute when the minor state is 0, if the major state is an avoid state.
 
-To avoid getting stuck inside of states, the Homunculus uses a Random Signal.  This signal executes on a random timed interval, and checks to see whether or not state logic has been executed and can be considered finished.  The state will change here if so.
+To avoid getting stuck in improper states, the Homunculus uses a Random Signal.  This signal executes on a random timed interval, and checks to see whether or not state logic has been executed and can be considered finished.  The state will change here if so.
+
+More detailed information on the Homunculus can be found within the comments in the code.
 
 **William:**
 
@@ -43,4 +45,6 @@ To avoid getting stuck inside of states, the Homunculus uses a Random Signal.  T
 
 **Class:** [William.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Example%20Implementations/William.cs
 
-William is a highly specialized AI Character which moves around using the [[Pod Mover|Motion-Components]], and throws [[Poisonous|Level-Objects]] Bombs from a [[Projectile Interface|Combat-Components]].
+William is a highly specialized AI Character which moves around using the [[Pod Mover|Motion-Components]], and throws [[Poisonous|Level-Objects]] Bombs from a [[Projectile Interface|Combat-Components]].  William uses physics-based motion, which enables him to naturally bounce off of obstacles in his path and receive weapon damage without adding too much extra logic.  Instead of highly complex motion procedures, William uses a multi-stage combat function in order to properly sync the sound effects, weapon spawning, and throwing effects with the animation.  William features a sort of experiment in programming a "personality" into rigidly gameplay-oriented AI.  If he successfully hits a target with a bomb, he'll pause for a moment to laugh at his target.  This leaves him open to an attack.
+
+William also uses a random signal, serving the same function as the Homunculus's, even though William's logic works quite differently.  If an instance is stuck in an improper state, the random signal will force the instance back into a proper state.
