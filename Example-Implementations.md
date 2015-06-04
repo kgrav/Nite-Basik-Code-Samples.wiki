@@ -78,4 +78,4 @@ This demo displays one of the key properties of the Audio Masks system.  Each ro
 
 **VIDEO LINK:** [Advanced Gameplay Demonstration (Youtube)](https://www.youtube.com/watch?v=33KuJ_H3HFU)*
 
-** *I am aware of frame rate issues present in this video.  These are a symptom of the capture software I used, and are not representative of the actual in-game frame rate.**
+* *I am aware of frame rate issues present in this video.  These are a symptom of the capture software I used, and are not representative of the actual in-game frame rate.*
