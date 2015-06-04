@@ -79,3 +79,15 @@ This demo displays one of the key properties of the Audio Masks system.  Each ro
 **VIDEO LINK:** [Advanced Gameplay Demonstration (Youtube)](https://www.youtube.com/watch?v=33KuJ_H3HFU)*
 
 * *I am aware of frame rate issues present in this video.  These are a symptom of the capture software I used, and are not representative of the actual in-game frame rate.*
+
+**Components Showcased By This Demo:**
+- [[Audio Components (Sound Table and World Sounds)|Audio-Components]]
+- [[Actor Gameplay Components|Actor-Gameplay-Components]]
+- [[Camera & UI|Camera-System-&-UI-Elements]]
+- [[World Objects|World-Objects]]
+
+This demo showcases the active camera system, the UI elements, the combat system, the AI, and the variably physical World Objects system.  The unorthodox environment shows the power of the Camera system's tracking abilities, as well as the strength of the AI's path-finding and positioning routines.  This video displays a dynamic platforming area wherein Liz, the player character, fights a group of Homunculus, and then a group of Williams.  Note how the Homunculus are able to perform correctly in a group, and how several of the William instances stay on the platform they start on for the majority of the video.
+
+Also shown here is the world's variable physical objects.  As shown, support structures can be placed, and objects supported by them are displaced when released from their support.  Once the objects land into place, they become useful as platforms.  This was achieved through very loose scripting; dynamic objects aren't explicitly defined in cause-and-effect chains, instead automatically determining behavior based on configuration.  Note the sound effects played by World Objects upon collision, sourced from the World Audio component.
+
+The special ability used by Liz in the video is the Leaf Spin, which locks position along the Y-axis in order to make platforming in environments with low ceilings possible.
