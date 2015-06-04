@@ -2,7 +2,7 @@ This section details the setup of Sound Manifests, Audiomations, and Audio Masks
 
 # Sound Manifests
 
-There are two types of Sound Manifests used by the Nite-Basik API.  These are Midi Manifests and Sound Effects Manifest.  This file type is used to load and index lists of sound effects from disc, which can be accessed by the audio manager and the world's objects and characters (respectively) instantly via a numeric key.
+There are two types of Sound Manifests used by the Nite-Basik API.  These are Midi Manifests and Sound Effects Manifest.  This file type is used to load and index lists of Audio Clips from disc, which can be accessed by the audio manager and the world's objects and characters (respectively) instantly via a numeric key.
 
 ### 'Midi' Manifests
 
