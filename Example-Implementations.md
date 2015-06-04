@@ -18,7 +18,7 @@ This multi-stage update loop creates a standard template for housing the immense
 
 To check out a couple of Liz's special Abilities, see:
 - [LIZLeafSpin.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Example%20Implementations/LIZLeafSpin.cs)
-- [LIZDrillDash.cs(https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Example%20Implementations/LIZDrillDash.cs)
+- [LIZDrillDash.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Example%20Implementations/LIZDrillDash.cs)
 
 **Homunculus**
 
@@ -41,4 +41,6 @@ To avoid getting stuck inside of states, the Homunculus uses a Random Signal.  T
 
 ![William](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Resources/WIKI_IMAGES/William.png)
 
-**Class:** [William.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Example%20Implementations/William.cs)
+**Class:** [William.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Example%20Implementations/William.cs
+
+William is a highly specialized AI Character which moves around using the [[Pod Mover|Motion-Components]], and throws [[Poisonous|Level-Objects]] Bombs from a [[Projectile Interface|Combat-Components]].
