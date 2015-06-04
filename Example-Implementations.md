@@ -1,4 +1,6 @@
-This page details two examples from a game which is being constructed with Nite-Basik.  The example game is titled "On The Beach," an action-adventure game.  
+This page details two examples featuring characters and design elements from a game which is being constructed with Nite-Basik.  The game is titled "On The Beach," and is an action-adventure game.  
+
+Scroll down to "Music Fade Rooms Demonstration" for links to and descriptions of gameplay videos.
 
 # Cast (The Header Scripts)
 
@@ -43,8 +45,35 @@ More detailed information on the Homunculus can be found within the comments in 
 
 ![William](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Resources/WIKI_IMAGES/William.png)
 
-**Class:** [William.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Example%20Implementations/William.cs
+**Class:** [William.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Example%20Implementations/William.cs)
 
 William is a highly specialized AI Character which moves around using the [[Pod Mover|Motion-Components]], and throws [[Poisonous|Level-Objects]] Bombs from a [[Projectile Interface|Combat-Components]].  William uses physics-based motion, which enables him to naturally bounce off of obstacles in his path and receive weapon damage without adding too much extra logic.  Instead of highly complex motion procedures, William uses a multi-stage combat function in order to properly sync the sound effects, weapon spawning, and throwing effects with the animation.  William features a sort of experiment in programming a "personality" into rigidly gameplay-oriented AI.  If he successfully hits a target with a bomb, he'll pause for a moment to laugh at his target.  This leaves him open to an attack.
 
 William also uses a random signal, serving the same function as the Homunculus's, even though William's logic works quite differently.  If an instance is stuck in an improper state, the random signal will force the instance back into a proper state.
+
+**Plankton:**
+
+![Plankton](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Resources/WIKI_IMAGES/plankt.png)
+
+**Classes:**
+- [Plankton.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Example%20Implementations/Plankton.cs)
+- [PlanktonColony.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Example%20Implementations/PlanktonColony.cs)
+
+These AI Characters exist for benchmarking.  A large amount of these can be easily observed, and tied to a loading zone, but they are also fully updating, physics-enabled, and collision sensitive game objects, giving an easily observable look at how much active detail the engine can handle at any given time.
+
+# Music Fade Rooms Demonstration
+
+**VIDEO LINK:** [Music Fade Rooms Demonstration (on Youtube)](https://www.youtube.com/watch?v=dhZM63R69Uo)
+
+**Components Showcased By This Demo:**
+- [[Data & Utilites|Data-and-Utilities]]
+- [[Audio Components (Audio Masks system)|Audio-Components]]
+
+This video shows in detail the power of the Loading Rooms system, and the power of the Audio Masks system.  The demo shows a scene partitioned into six zones (plus a start zone), each containing one hundred of the aforementioned Plankton character.  Each zone is also tied to an [[Audio Mask|Sound-Scripting]].  Upon approaching a Door, the zone behind the door begins loading its mask's audio clips.  When the door is opened, the rendering components within the room are displayed.  When the room is entered, the room exited will deactivate, and the Audio system will fade in the new mask.  Only one (two if a door is open) room actively renders and updates
+at any given time, meaning a large amount of detail can be contained in each room, and a large amount of rooms can be loaded in one scene.
+
+This demo displays one of the key properties of the Audio Masks system.  Each room effects only a subset of the instruments playing the background music.  This means that the music heard by the player is not just dependent on the room they are currently in - but also on the way they reached that room.  I consider music to be a very important story-telling element, which is why I added an extra dimension while integrating it with the traversal.
+
+# Gameplay Mechanics Demonstration
+
+**VIDEO LINK:** [Advanced Gameplay Demonstration (Youtube)](https://www.youtube.com/watch?v=33KuJ_H3HFU)
