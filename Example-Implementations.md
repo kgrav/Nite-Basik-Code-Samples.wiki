@@ -90,4 +90,4 @@ This demo showcases the active camera system, the UI elements, the combat system
 
 Also shown here is the world's variable physical objects.  As shown, support structures can be placed, and objects supported by them are displaced when released from their support.  Once the objects land into place, they become useful as platforms.  This was achieved through very loose scripting; dynamic objects aren't explicitly defined in cause-and-effect chains, instead automatically determining behavior based on configuration and current state.  Note the sound effects played by World Objects upon collision, sourced from the World Audio component.
 
-The special ability used by Liz in the video is the Leaf Spin, which locks position along the Y-axis in order to make platforming in environments with low ceilings possible.
+The special ability used by Liz in the video is the Leaf Spin, which locks position along the Y-axis in order to make platforming in environments with low ceilings possible.  Also shown are two special combos - one that can be used if attacking from a dodge roll, and one that can be used if attacking while falling.
