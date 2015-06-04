@@ -16,8 +16,29 @@ The playable character shown in the samples, Liz was designed as an expressive a
 
 This multi-stage update loop creates a standard template for housing the immensely complex state logic required for a main character of such mechanical breadth.  This Header Script controls the activities which are executed in fine detail by the [[Actor Components|Actor-Gameplay-Components]], ensuring that any state reached is a correct state.
 
+To check out a couple of Liz's special Abilities, see:
+- [LIZLeafSpin.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Example%20Implementations/LIZLeafSpin.cs)
+- [LIZDrillDash.cs(https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Example%20Implementations/LIZDrillDash.cs)
+
 **Homunculus**
 
 ![Homunculus](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Resources/WIKI_IMAGES/armyofHom.png)
 
 **Class:** [Homunculus.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Resources/WIKI_IMAGES/armyofHom.png)
+
+The Homunculus is a fairly simple melee attacker.  Every frame, it checks data from the AI Vision component, and decides current state based on the context of the seen object (if any).
+-  If it sees the World Object context, it will rotate its movement direction in order to avoid the barrier.
+-  If it sees the player character context, it will switch to its attack state if not already in it
+-  If it sees another Homunculus, it will rotate its movement direction to avoid the seen friend.
+-  Otherwise, it is idle, and will wander randomly
+
+The Homunculus uses a finite-state machine inspired design, and uses a major signal, and a minor signal.
+The major signal is used to determine total state, defaulting to -1 for no state, and 0 for idle state.  The minor state is set to '0' when a state has been chosen, and sets to '1' once state logic has been executed.  This is useful for avoid states, as we can send a single rotation signal to the mover.  The logic will only execute when the minor state is 0, if the major state is an avoid state.
+
+To avoid getting stuck inside of states, the Homunculus uses a Random Signal.  This signal executes on a random timed interval, and checks to see whether or not state logic has been executed and can be considered finished.  The state will change here if so.
+
+**William:**
+
+![William](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Resources/WIKI_IMAGES/William.png)
+
+**Class:** [William.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Example%20Implementations/William.cs)
