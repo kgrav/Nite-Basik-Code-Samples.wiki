@@ -12,7 +12,7 @@ All models, textures, sound, and animations created by Kevin Gravis.
 
 **Class:** [Liz.cs](https://github.com/kgrav/Nite-Basik-Code-Samples/blob/master/Example%20Implementations/Liz.cs)
 
-The playable character shown in the samples, Liz was designed as an expressive and easy-to-animate character.  The reasoning behind this is if a character is easier to animate, I can quickly and easily add new moves or make adjustments as desired, and everything will still look probable and intentional.   Liz is set up as a hybrid between the action combat gameplay styles of stylish action games, the exploration and traversal of 3D platformers, and the weighty feel and special abilities of action role-playing games.  Liz.cs processes frame data in four stages:
+The playable character shown in the samples, Liz was designed as an expressive and easy-to-animate character.  The reasoning behind this is if a character is easier to animate, I can quickly and easily add new moves or make adjustments as desired, and everything will still look probable and intentional.   Liz is set up as a hybrid between the action combat gameplay of stylish action games, the exploration and traversal of 3D platformers, and the weighty feel and special abilities of action role-playing games.  Liz.cs processes frame data in four stages:
 - Read component output
 - Read controller input, and decide which signal "wins"
 - Process game logic
